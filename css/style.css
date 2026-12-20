@@ -15,10 +15,21 @@ body.dark{
     --text-black-700: #e9e9e9;
 }
 body {
-
+    background: var(--bg-black-900);
     line-height: 1.5;
     font-size: 16px;
     font-family: 'Poppins' sans-serif;
+}
+
+#bg-3d-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
 }
 
 * {
@@ -39,11 +50,12 @@ ul {
 }
 
 .section {
-    background: var(--bg-black-900);
+    background: transparent;
     min-height: 100vh;
     display: block;
     padding: 0 30px;
-    opacity: 1;
+    opacity: 0;
+    pointer-events: none;
     position: fixed;
     left: 270px;
     top: 0;
@@ -52,14 +64,18 @@ ul {
     z-index: 0;
     overflow-y: auto;
     overflow-x: hidden;
+    scroll-behavior: smooth;
     transition: all 0.3s ease;
 }
 .section.back-section{
     z-index: 1;
+    opacity: 0;
+    pointer-events: none;
 }
 .section.active{
     z-index: 2;
     opacity: 1;
+    pointer-events: auto;
     animation: slideSection 1s ease;
 }
 @keyframes slideSection{
